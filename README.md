@@ -1,5 +1,7 @@
 # ResolveIQ - AI-powered service desk
 
+**Live demo:** https://resolveiq-vw6b.onrender.com (engineer workspace) · https://resolveiq-vw6b.onrender.com/portal (employee portal) - free-tier host, first load after idle takes ~1 min to wake.
+
 An AI-assisted support desk built for the DigiPlus technical assessment. Engineers submit and manage tickets; an autonomous **Investigator agent** analyzes each new ticket using a tool belt over a knowledge base that the AI itself distilled from real ticket history - and every resolved ticket feeds new knowledge back in, so the system improves with use.
 
 ## Architecture
