@@ -23,7 +23,7 @@ export function Analytics() {
         <div className="card">
           <div className="section-title">Ticket volume per month</div>
           <div className="muted" style={{ fontSize: 12, marginBottom: 10 }}>
-            The spike is the dataset's simulated major outage - visible in the raw data.
+            Intake volume across seeded dataset history and live tickets.
           </div>
           {data.monthly_volume.map((m) => (
             <div className="bar-row" key={m.month}>

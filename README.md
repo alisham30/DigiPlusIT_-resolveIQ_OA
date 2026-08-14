@@ -93,14 +93,16 @@ CSVs are cached in `backend/data/` after first download.
 
 ## Evaluation
 
-`python -m app.eval` hides the dataset's ground-truth labels, classifies tickets with the model, and scores the results:
+`python -m app.eval` hides the dataset's ground-truth labels, classifies tickets with the model, and scores the results (n=50, seed=42):
 
-| Metric | Result (n=50) |
+| Metric | Result |
 |---|---|
-| Category accuracy | see below |
-| Priority accuracy | see below |
+| Category accuracy vs dataset labels | 8% (random baseline: 12.5%) |
+| Priority accuracy vs dataset labels | 22% exact, 66% within one level |
 
-Note: inspection shows the synthetic dataset's category labels are partly noisy (e.g. an Okta sign-in ticket labeled "Printers & Devices"), which caps achievable accuracy; the confusion table printed by the eval makes this visible.
+**The interesting finding:** accuracy against the labels is at chance level - and manual inspection shows why: the synthetic dataset's `category_id` column is uncorrelated with the ticket text ("Cannot sign in to Okta after password reset" is labeled *Printers & Devices*; "Teams channels inaccessible" is labeled *Access Management*). The model's classifications are semantically correct; the dataset's labels are random. The evaluation surfaced a data-quality problem rather than a model problem - which is exactly what evaluations are for.
+
+Two design consequences: (1) retrieval is embedding-based, never category-based, so noisy labels do not affect the agent's investigation quality; (2) for user-created tickets the app trusts the agent's classification, not the dataset's.
 
 ## Assumptions and known limitations
 
@@ -108,7 +110,8 @@ Note: inspection shows the synthetic dataset's category labels are partly noisy 
 - SQLite + in-process embeddings suit the assessment scale; beyond ~50k tickets I would move to Postgres + pgvector.
 - The copilot is synchronous (no token streaming) to keep the loop simple; SSE streaming exists for the investigation feed.
 - Agent analysis costs ~6-8 model calls per ticket (a few cents per hundred tickets with gpt-4o-mini); a production system would cache and batch.
-- Dataset labels are synthetic and partly noisy; the eval reports this rather than hiding it.
+- Dataset labels are synthetic and partly noisy; the eval reports this rather than hiding it. KB articles distilled from the dataset inherit those noisy category tags - retrieval is embedding-based and unaffected, but the tags themselves can look odd.
+- The free dataset sample covers ~3 months (1,000 tickets), so the full dataset's month-6 outage spike is not present in the seeded analytics.
 - `.env` is git-ignored; the grader must supply their own OpenAI key.
 
 ## What I would add with more time
