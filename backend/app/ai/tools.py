@@ -15,7 +15,9 @@ from . import vectors
 
 def tool_search_kb(db: Session, query: str, k: int = config.RETRIEVAL_TOP_K) -> list[dict]:
     vec = ai_client.embed_one(query)
-    hits = vectors.search_kb(db, vec, k=k)
+    hits = [(a, s) for a, s in vectors.search_kb(db, vec, k=k) if s >= config.SIMILARITY_FLOOR]
+    if not hits:
+        return [{"note": "no KB article is sufficiently similar to this query - do not invent one"}]
     return [
         {
             "article_id": a.id,
@@ -33,6 +35,9 @@ def tool_search_kb(db: Session, query: str, k: int = config.RETRIEVAL_TOP_K) -> 
 def tool_find_similar_tickets(db: Session, query: str, exclude_id: int | None = None, k: int = 3) -> list[dict]:
     vec = ai_client.embed_one(query)
     hits = vectors.search_tickets(db, vec, k=k, statuses=("resolved", "closed"), exclude_id=exclude_id)
+    hits = [(t, s) for t, s in hits if s >= config.SIMILARITY_FLOOR]
+    if not hits:
+        return [{"note": "no past ticket is sufficiently similar - treat this as a novel issue"}]
     return [
         {
             "ticket_id": t.id,

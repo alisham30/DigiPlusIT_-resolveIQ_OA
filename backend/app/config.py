@@ -19,6 +19,8 @@ MAX_AGENT_MOVES = 8
 RETRIEVAL_TOP_K = 3
 DUPLICATE_THRESHOLD = 0.80
 LOW_CONFIDENCE_THRESHOLD = 0.5
+# Below this cosine similarity a match is noise, not a match - suppress it
+SIMILARITY_FLOOR = 0.35
 
 
 def ai_available() -> bool:

@@ -148,7 +148,9 @@ export function TicketDetail({ id, onBack, onOpenTicket }: {
 
           <div className="card">
             <div className="section-title">Similar past tickets</div>
-            {similar.length === 0 && <div className="muted">No similar resolved tickets found.</div>}
+            {similar.length === 0 && (
+              <div className="muted">No sufficiently similar past tickets - this looks like a novel issue.</div>
+            )}
             {similar.map((m) => (
               <div key={m.ticket_id} className="mt8" style={{ display: "flex", gap: 8, alignItems: "baseline" }}>
                 <button className="btn subtle" onClick={() => onOpenTicket(m.ticket_id)}>#{m.ticket_id}</button>

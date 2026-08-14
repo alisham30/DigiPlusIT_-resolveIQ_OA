@@ -155,9 +155,11 @@ def similar_tickets(ticket_id: int, db: Session = Depends(get_db)):
     ticket = _get_ticket(db, ticket_id)
     if not ticket.embedding:
         return {"available": False, "reason": "ticket not embedded (AI unavailable at creation)", "matches": []}
+    from .. import config
     from ..ai import vectors
 
     hits = vectors.search_tickets(db, ticket.embedding, k=3, statuses=("resolved", "closed"), exclude_id=ticket.id)
+    hits = [(t, s) for t, s in hits if s >= config.SIMILARITY_FLOOR]
     return {
         "available": True,
         "matches": [
