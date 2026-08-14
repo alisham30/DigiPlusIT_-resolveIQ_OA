@@ -130,16 +130,18 @@ export function TicketDetail({ id, onBack, onOpenTicket }: {
         </div>
 
         <div className="stack">
-          <div className="card">
-            <div className="section-title" style={{ display: "flex", justifyContent: "space-between" }}>
-              <span>AI analysis</span>
-              {!analysisRunning && (
+          <div className="card ai-card">
+            <div className="section-title ai-title" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span>Investigator agent</span>
+              {analysisRunning ? (
+                <span className="live-pill"><span className="dot-live" />investigating</span>
+              ) : (
                 <button className="btn subtle" onClick={() => api.reanalyze(id).then(refresh)}>Re-run</button>
               )}
             </div>
             <AnalysisPanel analysis={ticket.analysis} status={ticket.analysis_status} onCitation={openCitation} />
             <div className="mt16">
-              <div className="section-title">Agent activity</div>
+              <div className="section-title">Decision trace</div>
               <ActivityFeed ticketId={id} active={analysisRunning} onFinished={refresh} />
             </div>
           </div>

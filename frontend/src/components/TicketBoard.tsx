@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
-import { CATEGORIES, type TicketListItem } from "../types";
+import { CATEGORIES, type AnalyticsSummary, type TicketListItem } from "../types";
 import { NewTicketForm } from "./NewTicketForm";
 import { PriorityBadge, StatusBadge } from "./badges";
 
 export function TicketBoard({ onOpen }: { onOpen: (id: number) => void }) {
+  const [summary, setSummary] = useState<AnalyticsSummary | null>(null);
+  useEffect(() => {
+    api.analytics().then(setSummary).catch(() => {});
+  }, []);
   const [tickets, setTickets] = useState<TicketListItem[]>([]);
   const [status, setStatus] = useState("");
   const [category, setCategory] = useState("");
@@ -37,6 +41,30 @@ export function TicketBoard({ onOpen }: { onOpen: (id: number) => void }) {
 
   return (
     <div>
+      {summary && (
+        <div className="tiles">
+          <div className="tile">
+            <div className="k">Open queue</div>
+            <div className="v">{summary.by_status.open ?? 0}</div>
+            <div className="s">{summary.by_status.in_progress ?? 0} in progress</div>
+          </div>
+          <div className="tile">
+            <div className="k">P1 critical</div>
+            <div className={"v" + ((summary.by_priority.P1 ?? 0) > 0 ? " crit" : "")}>{summary.by_priority.P1 ?? 0}</div>
+            <div className="s">across all statuses</div>
+          </div>
+          <div className="tile">
+            <div className="k">Resolved all-time</div>
+            <div className="v">{(summary.by_status.resolved ?? 0) + (summary.by_status.closed ?? 0)}</div>
+            <div className="s">feeding the knowledge base</div>
+          </div>
+          <div className="tile ai-tile">
+            <div className="k">Total tickets</div>
+            <div className="v">{Object.values(summary.by_status).reduce((a, b) => a + b, 0)}</div>
+            <div className="s">every new one agent-analyzed</div>
+          </div>
+        </div>
+      )}
       <div className="toolbar">
         <h1 style={{ fontSize: 20, marginRight: "auto" }}>Tickets</h1>
         <input type="search" placeholder="Search summary or description" value={q}

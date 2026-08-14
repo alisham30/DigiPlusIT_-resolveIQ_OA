@@ -56,7 +56,10 @@ export function KnowledgeBase() {
           <div key={a.id} className="card kb-card">
             <h3>KB-{a.id}: {a.title}</h3>
             <div className="meta">
-              {a.category ?? "uncategorized"} | {a.created_from === "resolution" ? "learned from a live resolution" : "distilled from dataset history"}
+              {a.category ?? "uncategorized"} |{" "}
+              {a.created_from === "resolution"
+                ? <span className="learned">learned from a live resolution</span>
+                : "distilled from dataset history"}
               {mode === "search" && scores[a.id] != null && ` | ${Math.round((scores[a.id] as number) * 100)}% match`}
             </div>
             <div><strong>Symptom:</strong> {a.symptom}</div>

@@ -25,8 +25,8 @@ export function ActivityFeed({ ticketId, active, onFinished }: {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [events]);
 
-  if (events.length === 0) {
-    return <div className="spinner-note">{active ? "Waiting for agent activity..." : "No agent activity recorded."}</div>;
+  if (events.length === 0 && !active) {
+    return <div className="spinner-note">No agent activity recorded.</div>;
   }
 
   return (
@@ -38,6 +38,12 @@ export function ActivityFeed({ ticketId, active, onFinished }: {
           <span className="time">{new Date(e.created_at).toLocaleTimeString()}</span>
         </div>
       ))}
+      {active && (
+        <div className="feed-item">
+          <span className="marker">$</span>
+          <span className="feed-cursor">_</span>
+        </div>
+      )}
       <div ref={bottomRef} />
     </div>
   );
