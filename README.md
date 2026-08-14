@@ -50,7 +50,9 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173.
+Open http://localhost:5173 - the engineer workspace (board, agent analysis, copilot, KB, analytics).
+
+There is also a separate end-user surface at http://localhost:5173/portal - a minimal employee help desk page (report a problem, check ticket status by number) with no agent tooling. Tickets submitted there appear on the engineer board instantly and are analyzed by the agent like any other; two personas, one backend.
 
 ### Optional
 

@@ -4,6 +4,7 @@ import { TicketBoard } from "./components/TicketBoard";
 import { TicketDetail } from "./components/TicketDetail";
 import { KnowledgeBase } from "./components/KnowledgeBase";
 import { Analytics } from "./components/Analytics";
+import { EmployeePortal } from "./components/EmployeePortal";
 
 type View = { name: "board" } | { name: "ticket"; id: number } | { name: "kb" } | { name: "analytics" };
 
@@ -14,6 +15,11 @@ export default function App() {
   useEffect(() => {
     api.health().then((h) => setAiOk(h.ai_configured)).catch(() => setAiOk(false));
   }, []);
+
+  // Separate end-user surface: /portal has no agent tooling, only submit + status.
+  if (window.location.pathname.startsWith("/portal")) {
+    return <EmployeePortal />;
+  }
 
   const openTicket = (id: number) => setView({ name: "ticket", id });
 
@@ -35,6 +41,10 @@ export default function App() {
             Analytics
           </button>
         </nav>
+        <a href="/portal" target="_blank" rel="noreferrer"
+           style={{ color: "var(--text-muted)", fontSize: 12, textDecoration: "none", marginLeft: 8 }}>
+          Employee portal
+        </a>
         <div className="ai-status">
           <span className={"dot " + (aiOk ? "ok" : "off")} />
           {aiOk === null ? "checking AI..." : aiOk ? "AI connected" : "AI offline - core features still work"}
