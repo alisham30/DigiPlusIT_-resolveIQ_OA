@@ -6,5 +6,4 @@ venv/
 backend/.env
 backend/servicedesk.db
 node_modules/
-dist/
 .vite/
