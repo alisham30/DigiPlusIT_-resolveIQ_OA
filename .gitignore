@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+backend/.env
+backend/servicedesk.db
+node_modules/
+dist/
+.vite/
