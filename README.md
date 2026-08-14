@@ -4,6 +4,8 @@ An AI-assisted support desk built for the DigiPlus technical assessment. Enginee
 
 ## Architecture
 
+![ResolveIQ architecture](docs/architecture.png)
+
 ```mermaid
 flowchart TB
     subgraph bootstrap [One-time bootstrap]
